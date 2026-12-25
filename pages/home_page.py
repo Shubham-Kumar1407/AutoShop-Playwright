@@ -11,6 +11,7 @@ class HomePage:
         self.products_link = page.locator("#header").get_by_role("link", name="Products")
         self.test_cases_link = page.locator("#header").get_by_role("link", name="Test Cases")
         self.cart_link = page.locator("#header").get_by_role("link", name="Cart")
+        self.contact_us_link = page.locator("#header").get_by_role("link", name="Contact us")
 
         # Footer Subscription Locators
         self.subscription_heading = page.get_by_role("heading", name="Subscription")
@@ -38,6 +39,9 @@ class HomePage:
 
     def go_to_cart(self):
         self.cart_link.click()
+
+    def go_to_contact_us(self):
+        self.contact_us_link.click()
 
     # Scroll to footer and subscribe with email
     def scroll_to_subscription(self):
