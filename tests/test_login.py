@@ -1,7 +1,8 @@
 from playwright.sync_api import Page, expect
 from pages.login_page import LoginPage
 
-# 1. Negative Test case
+
+# TC 3: Login User with incorrect email and password (Negative Test Case)
 def test_invalid_login(page: Page):
 
     # Arrange: Create page object and open login page

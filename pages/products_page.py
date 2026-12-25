@@ -1,5 +1,6 @@
 from playwright.sync_api import Page
 
+
 class ProductsPage:
     # Constructor
     def __init__(self, page: Page):
@@ -15,7 +16,7 @@ class ProductsPage:
     def navigate(self):
         self.page.goto("/products")
 
-    # Reusable Login Method
+    # Reusable Search Method
     def search_product(self, product_name: str):
         self.search_input.fill(product_name)
         self.search_btn.click()

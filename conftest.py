@@ -1,16 +1,21 @@
-import pytest
-from utils.data_loader import load_json
+import re
 from pathlib import Path
+import pytest
 from playwright.sync_api import Browser, expect
 from utils.data_loader import load_json
 
+# Auth session file path and Google ad domains regex pattern
 AUTH_FILE = Path("auth.json")
+AD_DOMAINS = re.compile(r"(googlesyndication|doubleclick|googleadservices|adservice)")
 
-# fixture - python function hota hai jo test cases ko required resources, data ya setup provide krta hai
+
+# Fixture: Python function jo test cases ko required data, resources ya setup provide karta hai
 @pytest.fixture(scope="session")
 def test_data():
     return load_json("test_data.json")
 
+
+# Global browser configuration (base_url aur screen size sab tests mein apply hoga)
 @pytest.fixture(scope="session")
 def browser_context_args(browser_context_args, test_data):
     return {
@@ -19,16 +24,20 @@ def browser_context_args(browser_context_args, test_data):
         "viewport": {"width": 1280, "height": 720},
     }
 
-# We have 2 types of login in this project(We can't set out login data globally beacuse if we need to test invalid password then it will also logged in)
-# 1. Reusable login session - we do not need to login every time to test our test case(it will save authentication state and use in every test)
-# 2. login session - here we use normal page fixture so user will be automatic logged out
 
-# Reusable login session
+# Is project mein 2 tarah ke browser sessions use hote hain:
+# 1. logged_in_page: Reusable login session (auth.json se direct logged-in khulta hai)
+# 2. page: Normal logged-out session (invalid login, register jaise tests ke liye)
+# (Login state globally set nahi karte, warna negative login tests bhi logged-in khulenge)
+
+
+# Reusable login session: poori test run mein sirf 1 baar login karke auth.json save karega
 @pytest.fixture(scope="session")
 def auth_state(browser: Browser, browser_context_args, test_data):
     if not AUTH_FILE.exists():
         context = browser.new_context(**browser_context_args)
         page = context.new_page()
+        page.route(AD_DOMAINS, lambda route: route.abort())
         page.goto("/login")
 
         user = test_data["user"]
@@ -42,10 +51,19 @@ def auth_state(browser: Browser, browser_context_args, test_data):
 
     return str(AUTH_FILE)
 
-# This will provide logged-in page for actual test cases
+
+# Logged-in page fixture: auth.json load karke fresh tab deta hai aur ads block karta hai
 @pytest.fixture(scope="function")
 def logged_in_page(browser: Browser, browser_context_args, auth_state):
     context = browser.new_context(**browser_context_args, storage_state=auth_state)
     page = context.new_page()
+    page.route(AD_DOMAINS, lambda route: route.abort())
     yield page
     context.close()
+
+
+# Normal logged-out page fixture: har test mein third-party Google Ads block karega
+@pytest.fixture
+def page(page):
+    page.route(AD_DOMAINS, lambda route: route.abort())
+    return page
