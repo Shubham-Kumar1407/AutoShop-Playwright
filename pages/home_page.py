@@ -23,6 +23,14 @@ class HomePage:
         self.scroll_up_arrow = page.locator("#scrollUp")
         self.hero_heading = page.locator(".item.active").get_by_role("heading", name="Full-Fledged practice website")
 
+        # Recommended Items Section Locators
+        self.recommended_items_heading = page.locator(".recommended_items").get_by_role(
+            "heading", name="recommended items"
+        )
+        self.recommended_add_to_cart_btn = page.locator(
+            "#recommended-item-carousel .item.active .add-to-cart"
+        ).first
+
     # Navigation Method
     def navigate(self):
         self.page.goto("/")
@@ -58,3 +66,8 @@ class HomePage:
     # Scroll back to top of the page without using the arrow button
     def scroll_to_top(self):
         self.hero_heading.scroll_into_view_if_needed()
+
+    # Scroll to Recommended Items and add the first visible recommended product to cart
+    def add_first_recommended_product_to_cart(self):
+        self.recommended_items_heading.scroll_into_view_if_needed()
+        self.recommended_add_to_cart_btn.dispatch_event("click")

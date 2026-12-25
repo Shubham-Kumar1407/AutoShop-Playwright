@@ -45,6 +45,14 @@ class ProductsPage:
         self.review_submit_btn = page.get_by_role("button", name="Submit")
         self.review_success_msg = page.get_by_text("Thank you for your review.")
 
+        # Cart Modal Locators (after clicking Add to cart)
+        self.continue_shopping_btn = page.get_by_role("button", name="Continue Shopping")
+        self.view_cart_link = page.get_by_role("link", name="View Cart")
+
+        # Product Detail Quantity & Add to Cart Locators
+        self.quantity_input = page.locator("#quantity")
+        self.detail_add_to_cart_btn = self.product_info.get_by_role("button", name="Add to cart")
+
     # Navigation Method
     def navigate(self):
         self.page.goto("/products")
@@ -78,4 +86,24 @@ class ProductsPage:
         self.review_email_input.fill(email)
         self.review_text_input.fill(review_text)
         self.review_submit_btn.click()
+
+    # Scroll to product, hover to trigger overlay, and click 'Add to cart'
+    def add_product_to_cart_by_nth(self, nth_child: int):
+        single_product = self.page.locator(
+            f".features_items > div:nth-child({nth_child}) .single-products"
+        )
+        single_product.scroll_into_view_if_needed()
+        single_product.hover()
+        single_product.locator(".productinfo a.add-to-cart").dispatch_event("click")
+
+    def click_continue_shopping(self):
+        self.continue_shopping_btn.click()
+
+    def click_view_cart(self):
+        self.view_cart_link.click()
+
+    # Set product quantity on the Product Detail page and click 'Add to cart'
+    def add_product_with_quantity(self, quantity: int):
+        self.quantity_input.fill(str(quantity))
+        self.detail_add_to_cart_btn.click()
 
