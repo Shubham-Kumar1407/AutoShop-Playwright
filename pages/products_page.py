@@ -107,3 +107,12 @@ class ProductsPage:
         self.quantity_input.fill(str(quantity))
         self.detail_add_to_cart_btn.click()
 
+    # Reliable add-to-cart by 0-based product index (headings/modals/ads ignore karta hai)
+    def add_product_to_cart_by_index(self, index: int = 0):
+        single_product = self.page.locator(".features_items .single-products").nth(index)
+        single_product.scroll_into_view_if_needed()
+        single_product.hover()
+        single_product.locator(".productinfo a.add-to-cart").dispatch_event("click")
+
+        
+

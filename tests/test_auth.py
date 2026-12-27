@@ -84,3 +84,35 @@ def test_login_user_with_correct_credentials(page: Page):
 
     signup_page.delete_account()
     expect(signup_page.account_deleted_heading).to_be_visible()
+
+# TC 5: Register User with existing email
+def test_register_user_with_existing_email(page: Page):
+
+    # Arrange: Create a fresh temporary account and log out so the email definitely exists
+    username = "ShubhamExisting"
+    existing_email = f"shubham_existing_{int(time.time())}@example.com"
+    password = "TestPassword@123"
+
+    home_page = HomePage(page)
+    signup_page = SignupPage(page)
+
+    home_page.navigate()
+    signup_page.register_dummy_user(name=username, email=existing_email, password=password)
+    signup_page.logout()
+
+    # Act: Navigate to home page, open Signup / Login, and try signing up with the same email
+    home_page.navigate()
+    expect(page).to_have_title("Automation Exercise")
+
+    signup_page.go_to_signup_login()
+    expect(signup_page.new_user_signup_heading).to_be_visible()
+
+    signup_page.start_signup(name=username, email=existing_email)
+
+    # Assert: Verify 'Email Address already exist!' error message is visible
+    expect(signup_page.email_already_exists_error).to_be_visible()
+
+    # Cleanup: Log back in and delete the temporary account
+    signup_page.login(email=existing_email, password=password)
+    signup_page.delete_account()
+    expect(signup_page.account_deleted_heading).to_be_visible()

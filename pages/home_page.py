@@ -1,6 +1,5 @@
 from playwright.sync_api import Page
 
-
 class HomePage:
     # Constructor
     def __init__(self, page: Page):

@@ -55,6 +55,9 @@ class SignupPage:
         self.login_btn = page.get_by_role("button", name="Login")
         self.logout_link = page.get_by_role("link", name="Logout")
 
+        # Existing email error message
+        self.email_already_exists_error = page.get_by_text("Email Address already exist!")
+
     # Open Signup / Login page from header
     def go_to_signup_login(self):
         self.signup_login_link.click()
@@ -129,7 +132,7 @@ class SignupPage:
             password=password,
             day="15",
             month="May",
-            year="1999",
+            year="2003",
         )
         self.fill_address_information(
             first_name=name,
@@ -144,3 +147,5 @@ class SignupPage:
             mobile="9876543210",
         )
         self.click_continue()
+
+    
