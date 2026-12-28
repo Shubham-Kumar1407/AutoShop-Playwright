@@ -4,4 +4,4 @@ __pycache__/
 test-results/
 auth.json
 report.html
-screenshots/
+screenshots/.vscode/
