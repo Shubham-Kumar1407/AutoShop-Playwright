@@ -7,6 +7,7 @@ from utils.data_loader import load_json
 # Auth session file path and Google ad domains regex pattern
 AUTH_FILE = Path("auth.json")
 AD_DOMAINS = re.compile(r"(googlesyndication|doubleclick|googleadservices|adservice)")
+pytest_plugins = ["utils.report_generator"]
 
 
 # Fixture: Python function jo test cases ko required data, resources ya setup provide karta hai
@@ -36,18 +37,20 @@ def browser_context_args(browser_context_args, test_data):
 def auth_state(browser: Browser, browser_context_args, test_data):
     if not AUTH_FILE.exists():
         context = browser.new_context(**browser_context_args)
-        page = context.new_page()
-        page.route(AD_DOMAINS, lambda route: route.abort())
-        page.goto("/login")
+        try:
+            page = context.new_page()
+            page.route(AD_DOMAINS, lambda route: route.abort())
+            page.goto("/login")
 
-        user = test_data["user"]
-        page.locator("form").filter(has_text="Login").get_by_placeholder("Email Address").fill(user["email"])
-        page.get_by_role("textbox", name="Password").fill(user["password"])
-        page.get_by_role("button", name="Login").click()
+            user = test_data["user"]
+            page.locator("form").filter(has_text="Login").get_by_placeholder("Email Address").fill(user["email"])
+            page.get_by_role("textbox", name="Password").fill(user["password"])
+            page.get_by_role("button", name="Login").click()
 
-        expect(page.get_by_text(f"Logged in as {user['name']}")).to_be_visible()
-        context.storage_state(path=str(AUTH_FILE))
-        context.close()
+            expect(page.get_by_text(f"Logged in as {user['name']}")).to_be_visible()
+            context.storage_state(path=str(AUTH_FILE))
+        finally:
+            context.close()
 
     return str(AUTH_FILE)
 
@@ -76,13 +79,16 @@ def pytest_runtest_makereport(item, call):
 
     if rep.when == "call" and rep.passed:
         active_page = item.funcargs.get("page") or item.funcargs.get("logged_in_page")
-        if active_page:
-            screenshots_dir = Path("screenshots")
-            screenshots_dir.mkdir(exist_ok=True)
-            active_page.screenshot(
-                path=str(screenshots_dir / f"{item.name}.png"),
-                full_page=False,
-            )
+        if active_page and not active_page.is_closed():
+            try:
+                screenshots_dir = Path("screenshots")
+                screenshots_dir.mkdir(exist_ok=True)
+                active_page.screenshot(
+                    path=str(screenshots_dir / f"{item.name}.png"),
+                    full_page=False,
+                )
+            except Exception as exc:
+                print(f"\n[Warning] Screenshot skipped for {item.name}: {exc}")
 
 # Reusable API Request Context
 @pytest.fixture(scope="session")

@@ -1,7 +1,11 @@
+cat << 'EOF' > .gitignore
 venv/
 __pycache__/
 .pytest_cache/
 test-results/
+test-results.xml
 auth.json
 report.html
-screenshots/.vscode/
+screenshots/
+.vscode/
+EOF
