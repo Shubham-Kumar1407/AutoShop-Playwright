@@ -10,13 +10,15 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.14'
 
@@ -33,10 +35,27 @@ jobs:
 
       - name: Upload HTML Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: playwright-report
           path: |
             report.html
             test-results/
           if-no-files-found: ignore
+
+      - name: Prepare report for GitHub Pages
+        if: always()
+        run: |
+          mkdir -p gh-pages-report
+          cp report.html gh-pages-report/index.html
+
+      - name: Deploy Report to GitHub Pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./gh-pages-report
+
+      - name: Add Direct Report Link to Summary
+        if: always()
+        run: echo "### [Open Live HTML Report](https://shubham-kumar1407.github.io/AutoShop-Playwright/)" >> $GITHUB_STEP_SUMMARY
