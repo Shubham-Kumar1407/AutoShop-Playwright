@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AutoShop-Playwright - Test Scenarios Report</title>
+<style>
+    body { font-family: "Times New Roman", Times, serif; font-size: 12pt; margin: 24px; color: #000; }
+    h2 { text-align: center; margin-bottom: 6px; color: #203764; }
+    .meta { text-align: center; margin-bottom: 18px; font-size: 11pt; color: #333; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { border: 1px solid #bfbfbf; padding: 10px 8px; text-align: center; vertical-align: middle; word-wrap: break-word; }
+    th { background-color: #203764; color: #fff; font-weight: bold; }
+    tr:nth-child(even) { background-color: #f9fafc; }
+    .pass { color: #1e7e34; font-weight: bold; }
+    .fail { color: #c82333; font-weight: bold; }
+</style>
+</head>
+<body>
+    <h2>AutoShop-Playwright — Test Scenarios Execution Report</h2>
+    <div class="meta">
+        Generated: 30-Dec-2026 07:12 AM &nbsp;|&nbsp;
+        Total: <b>32</b> &nbsp;|&nbsp;
+        <span class="pass">Passed: 32</span> &nbsp;|&nbsp;
+        <span class="fail">Failed: 0</span>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 9%;">Scenario ID</th>
+                <th style="width: 13%;">Module</th>
+                <th style="width: 32%;">Test Scenario</th>
+                <th style="width: 22%;">Description</th>
+                <th style="width: 8%;">Priority</th>
+                <th style="width: 7%;">No. of Test cases</th>
+                <th style="width: 9%;">Status</th>
+            </tr>
+        </thead>
+        <tbody><tr><td>TS_001</td><td>Authentication</td><td>Register user, Login user with correct credentials, Register user with existing email, Invalid login</td><td>Check whether users can register and log in, and whether proper errors show for existing or invalid details</td><td>High</td><td>4</td><td><span class="pass">4/4 Passed</span></td></tr><tr><td>TS_002</td><td>Shopping Cart</td><td>Add products in cart, Verify product quantity in cart, Remove products from cart, Add to cart from recommended items</td><td>Check adding, quantity verification and removing products in the shopping cart</td><td>High</td><td>4</td><td><span class="pass">4/4 Passed</span></td></tr><tr><td>TS_003</td><td>Checkout</td><td>Download invoice after purchase order</td><td>Check whether a logged-in user can complete checkout and download the order invoice</td><td>High</td><td>1</td><td><span class="pass">1/1 Passed</span></td></tr><tr><td>TS_004</td><td>Contact Us</td><td>Contact us form</td><td>Check whether users can fill and submit the Contact Us form successfully</td><td>Medium</td><td>1</td><td><span class="pass">1/1 Passed</span></td></tr><tr><td>TS_005</td><td>Home Page</td><td>Verify test cases page, Subscription in home page, Subscription in cart page, Scroll up using arrow button, Scroll up without arrow button</td><td>Check home page navigation, subscription and scroll-up controls</td><td>Medium</td><td>5</td><td><span class="pass">5/5 Passed</span></td></tr><tr><td>TS_006</td><td>Products</td><td>Verify all products and detail page, Search products (top), Search products (dress), Search products (jeans), View category products, View brand products, Add review on product</td><td>Check whether product listing, details, search, category navigation and reviews work properly</td><td>High</td><td>7</td><td><span class="pass">7/7 Passed</span></td></tr><tr><td>TS_007</td><td>API Tests (Auth &amp; Products)</td><td>Verify login valid details, Verify login without email, Delete to verify login, Verify login invalid details, Get all products list, Post to all products list, Get all brands list, Put to all brands list, Search product, Search product without param</td><td>Check authentication and product REST API endpoints and their expected responses</td><td>High</td><td>10</td><td><span class="pass">10/10 Passed</span></td></tr></tbody>
+    </table>
+</body>
+</html>
